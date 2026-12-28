@@ -408,7 +408,7 @@ def pack : Pack where
 
 @[observation] def obsCommissionExemption : Observation where
   id := "us.15c3-5.f.commission-exemption"
-  kind := .carveOut
+  kind := .discretion
   provision := CFR17_240_15c3_5.s240_15c3_5_f
   sha256 := "069410bf059eded7ff3bb7752cdea5b81a05832dd7b118b00267e5b341ec19c2"
   quote := "The Commission, by order, may exempt from the provisions of this section, either unconditionally or on specified terms and conditions, any broker or dealer"
@@ -416,6 +416,16 @@ def pack : Pack where
   alternatives := [
     { reading := "Evaluate whether the exemption was necessary or appropriate in the public interest."
       rejectedBecause := "That is the Commission's determination ((f)); the model reads whether an order exists." }]
+  effect := "Exception `commissionOrder` on every rule; fact `commissionExempt`."
+  affects := [``commissionExempt, ``commissionOrder]
+
+@[observation] def obsCommissionCarveOut : Observation where
+  id := "us.15c3-5.f.commission-exemption-carveout"
+  kind := .carveOut
+  provision := CFR17_240_15c3_5.s240_15c3_5_f
+  sha256 := "069410bf059eded7ff3bb7752cdea5b81a05832dd7b118b00267e5b341ec19c2"
+  quote := "The Commission, by order, may exempt from the provisions of this section, either unconditionally or on specified terms and conditions, any broker or dealer"
+  interpretation := "The Commission's exemption order is a carve-out from every provision of the section: the model encodes it as the exception `commissionOrder`, which applies to every rule, on the input `commissionExempt`."
   effect := "Exception `commissionOrder` on every rule; fact `commissionExempt`."
   affects := [``commissionExempt, ``commissionOrder]
 
@@ -434,7 +444,8 @@ def pack : Pack where
 
 def observations : List Observation := [
   obsMarketAccess, obsRouting, obsPreOrder, obsAllocation, obsAllocationNotRelief, obsErroneousOrders,
-  obsCreditCapital, obsRegulatoryRequirements, obsAccess, obsReview, obsCommissionExemption, obsScope]
+  obsCreditCapital, obsRegulatoryRequirements, obsAccess, obsReview, obsCommissionExemption,
+  obsCommissionCarveOut, obsScope]
 
 /-! ## Provenance theorems -/
 

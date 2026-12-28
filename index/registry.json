@@ -1969,6 +1969,23 @@
           "effect": "Facts `usesInsideInfo`, `recommendsOrInduces`.",
           "id": "eu.mica.title6.knows-or-ought-to-know",
           "interpretation": "Whether a person knows or ought to know that a recommendation is based on inside information is an input fact, folded into `usesInsideInfo` and `recommendsOrInduces`; the model does not decide it.",
+          "kind": "ambiguity",
+          "provision": "eurlex:32023R1114:art89(4)",
+          "provision_sha256": "ebfcacf33839e568ba4021a6226532ac3d3c8f0e6373369af7691fb2e3aececa",
+          "quote": "where the person using that recommendation or inducement knows or ought to know that it is based on inside information",
+          "sha256": "ebfcacf33839e568ba4021a6226532ac3d3c8f0e6373369af7691fb2e3aececa"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.possessesInsideInfo",
+            "Lexcore.EU.MiCA.TitleVI.usesInsideInfo",
+            "Lexcore.EU.MiCA.TitleVI.insiderDealingRule"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsKnowledgeScope",
+          "effect": "Scope of `insiderDealingRule`: the facts `possessesInsideInfo` and `usesInsideInfo` already include the knowledge condition.",
+          "id": "eu.mica.title6.knows-or-ought-to-know-scope",
+          "interpretation": "The knowledge condition limits when the deeming rule applies: a person who uses a recommendation or inducement is treated as insider dealing only where they know or ought to know it is based on inside information. The model carries that knowledge as part of the inputs `possessesInsideInfo` and `usesInsideInfo`, so the condition narrows the scope of `insiderDealingRule`.",
           "kind": "scope",
           "provision": "eurlex:32023R1114:art89(4)",
           "provision_sha256": "ebfcacf33839e568ba4021a6226532ac3d3c8f0e6373369af7691fb2e3aececa",
@@ -4706,6 +4723,22 @@
             "Lexcore.US.CFR17.Rule15c3_5.commissionExempt",
             "Lexcore.US.CFR17.Rule15c3_5.commissionOrder"
           ],
+          "alternatives": [],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsCommissionCarveOut",
+          "effect": "Exception `commissionOrder` on every rule; fact `commissionExempt`.",
+          "id": "us.15c3-5.f.commission-exemption-carveout",
+          "interpretation": "The Commission's exemption order is a carve-out from every provision of the section: the model encodes it as the exception `commissionOrder`, which applies to every rule, on the input `commissionExempt`.",
+          "kind": "carve-out",
+          "provision": "ecfr:17-CFR-240.15c3-5(f)",
+          "provision_sha256": "069410bf059eded7ff3bb7752cdea5b81a05832dd7b118b00267e5b341ec19c2",
+          "quote": "The Commission, by order, may exempt from the provisions of this section, either unconditionally or on specified terms and conditions, any broker or dealer",
+          "sha256": "069410bf059eded7ff3bb7752cdea5b81a05832dd7b118b00267e5b341ec19c2"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.commissionExempt",
+            "Lexcore.US.CFR17.Rule15c3_5.commissionOrder"
+          ],
           "alternatives": [
             {
               "reading": "Evaluate whether the exemption was necessary or appropriate in the public interest.",
@@ -4716,7 +4749,7 @@
           "effect": "Exception `commissionOrder` on every rule; fact `commissionExempt`.",
           "id": "us.15c3-5.f.commission-exemption",
           "interpretation": "The Commission's order is a discretion the model cannot exercise: whether an exemption order exists is the input `commissionExempt`. It is an exception to every rule.",
-          "kind": "carve-out",
+          "kind": "discretion",
           "provision": "ecfr:17-CFR-240.15c3-5(f)",
           "provision_sha256": "069410bf059eded7ff3bb7752cdea5b81a05832dd7b118b00267e5b341ec19c2",
           "quote": "The Commission, by order, may exempt from the provisions of this section, either unconditionally or on specified terms and conditions, any broker or dealer",

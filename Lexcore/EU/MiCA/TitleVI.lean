@@ -186,7 +186,7 @@ def pack : Pack where
 
 @[observation] def obsKnowledge : Observation where
   id := "eu.mica.title6.knows-or-ought-to-know"
-  kind := .scope
+  kind := .ambiguity
   provision := Celex32023R1114.art89_4
   sha256 := "ebfcacf33839e568ba4021a6226532ac3d3c8f0e6373369af7691fb2e3aececa"
   quote := "where the person using that recommendation or inducement knows or ought to know that it is based on inside information"
@@ -196,6 +196,16 @@ def pack : Pack where
       rejectedBecause := "The knowledge condition states when a use amounts to insider dealing; whether it is met is part of the same conduct input." }]
   effect := "Facts `usesInsideInfo`, `recommendsOrInduces`."
   affects := [``usesInsideInfo, ``recommendsOrInduces]
+
+@[observation] def obsKnowledgeScope : Observation where
+  id := "eu.mica.title6.knows-or-ought-to-know-scope"
+  kind := .scope
+  provision := Celex32023R1114.art89_4
+  sha256 := "ebfcacf33839e568ba4021a6226532ac3d3c8f0e6373369af7691fb2e3aececa"
+  quote := "where the person using that recommendation or inducement knows or ought to know that it is based on inside information"
+  interpretation := "The knowledge condition limits when the deeming rule applies: a person who uses a recommendation or inducement is treated as insider dealing only where they know or ought to know it is based on inside information. The model carries that knowledge as part of the inputs `possessesInsideInfo` and `usesInsideInfo`, so the condition narrows the scope of `insiderDealingRule`."
+  effect := "Scope of `insiderDealingRule`: the facts `possessesInsideInfo` and `usesInsideInfo` already include the knowledge condition."
+  affects := [``possessesInsideInfo, ``usesInsideInfo, ``insiderDealingRule]
 
 @[observation] def obsPersonsCovered : Observation where
   id := "eu.mica.title6.persons-covered"
@@ -302,7 +312,8 @@ def pack : Pack where
   affects := [``rules]
 
 def observations : List Observation := [
-  obsInsiderDealing, obsAttemptAndThirdParties, obsRecommendation, obsKnowledge, obsPersonsCovered,
+  obsInsiderDealing, obsAttemptAndThirdParties, obsRecommendation, obsKnowledge, obsKnowledgeScope,
+  obsPersonsCovered,
   obsLegalPersons, obsMarketManipulation, obsLegitimateReasons, obsManipulationPresumed,
   obsProfessionalArranger, obsReportSuspicion, obsTechnicalStandards]
 
