@@ -7,6 +7,9 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Pin MiFID II Art 17 (CELEX 32014L0065) and Commission Delegated Regulation (EU) 2017/589
+  (RTS 6 on algorithmic trading, CELEX 32017R0589) from the EUR-Lex connector, and add the
+  `eu-mifid2-rts6` register entry (#107).
 - Read user-saved India Code sections offline from `LEXCORE_INDIACODE_DIR`. Current and
   legacy Act links identify the same local file. Only hashes and metadata are kept (#35).
 
