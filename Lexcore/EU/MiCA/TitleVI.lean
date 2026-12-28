@@ -186,7 +186,7 @@ def pack : Pack where
 
 @[observation] def obsKnowledge : Observation where
   id := "eu.mica.title6.knows-or-ought-to-know"
-  kind := .ambiguity
+  kind := .scope
   provision := Celex32023R1114.art89_4
   sha256 := "ebfcacf33839e568ba4021a6226532ac3d3c8f0e6373369af7691fb2e3aececa"
   quote := "where the person using that recommendation or inducement knows or ought to know that it is based on inside information"

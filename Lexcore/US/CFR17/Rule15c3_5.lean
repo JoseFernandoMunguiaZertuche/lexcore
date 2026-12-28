@@ -408,7 +408,7 @@ def pack : Pack where
 
 @[observation] def obsCommissionExemption : Observation where
   id := "us.15c3-5.f.commission-exemption"
-  kind := .discretion
+  kind := .carveOut
   provision := CFR17_240_15c3_5.s240_15c3_5_f
   sha256 := "069410bf059eded7ff3bb7752cdea5b81a05832dd7b118b00267e5b341ec19c2"
   quote := "The Commission, by order, may exempt from the provisions of this section, either unconditionally or on specified terms and conditions, any broker or dealer"
