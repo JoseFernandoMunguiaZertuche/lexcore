@@ -4664,7 +4664,8 @@
             "Lexcore.US.CFR17.Rule15c3_5.allocatedByContract",
             "Lexcore.US.CFR17.Rule15c3_5.allocationReasonableBasis",
             "Lexcore.US.CFR17.Rule15c3_5.allocation",
-            "Lexcore.US.CFR17.Rule15c3_5.directControlRule"
+            "Lexcore.US.CFR17.Rule15c3_5.directControlRegulatoryRule",
+            "Lexcore.US.CFR17.Rule15c3_5.directControlFinancialRule"
           ],
           "alternatives": [
             {
@@ -4673,9 +4674,9 @@
             }
           ],
           "decl": "Lexcore.US.CFR17.Rule15c3_5.obsAllocation",
-          "effect": "Exception `allocation` on `directControlRule`.",
+          "effect": "Exception `allocation` on `directControlRegulatoryRule` only; `directControlFinancialRule` has no allocation exception.",
           "id": "us.15c3-5.d.1.allocation",
-          "interpretation": "Allocation of control over (c)(2) controls to a customer broker-dealer, by written contract after due diligence with a reasonable basis that the customer has better access (inputs `allocatedByContract`, `allocationReasonableBasis`), is an exception to the direct and exclusive control requirement of (d).",
+          "interpretation": "Allocation of control over (c)(2) controls to a customer broker-dealer, by written contract after due diligence with a reasonable basis that the customer has better access (inputs `allocatedByContract`, `allocationReasonableBasis`), is an exception to the direct and exclusive control requirement of (d) for the (c)(2) controls only. It does not extend to the (c)(1) controls, which (d)(1) does not name.",
           "kind": "carve-out",
           "provision": "ecfr:17-CFR-240.15c3-5(d)(1)",
           "provision_sha256": "d3cde38403f15e3b90e3a97cb93fc4e2bef96f149e7690cef3323587c9edc8d0",
@@ -4685,14 +4686,15 @@
         {
           "affects": [
             "Lexcore.US.CFR17.Rule15c3_5.allocation",
-            "Lexcore.US.CFR17.Rule15c3_5.directControlRule",
+            "Lexcore.US.CFR17.Rule15c3_5.directControlRegulatoryRule",
+            "Lexcore.US.CFR17.Rule15c3_5.directControlFinancialRule",
             "Lexcore.US.CFR17.Rule15c3_5.regulatoryComplianceRule"
           ],
           "alternatives": [],
           "decl": "Lexcore.US.CFR17.Rule15c3_5.obsAllocationNotRelief",
-          "effect": "`allocation` appears only on `directControlRule`, not on the (c)(2) rules.",
+          "effect": "`allocation` appears only on `directControlRegulatoryRule`, not on `directControlFinancialRule` or the (c)(2) control rules.",
           "id": "us.15c3-5.d.2.allocation-does-not-relieve",
-          "interpretation": "(d)(2) keeps every other obligation of the firm in place: the allocation is only an exception to `directControlRule`, not to the (c)(2) control rules themselves.",
+          "interpretation": "(d)(2) keeps every other obligation of the firm in place: the allocation is only an exception to the direct control requirement for the (c)(2) controls, not to the (c)(2) control rules themselves, and not to the direct control requirement for the (c)(1) controls.",
           "kind": "scope",
           "provision": "ecfr:17-CFR-240.15c3-5(d)(2)",
           "provision_sha256": "29f44da919afa6255456b091601a600f331fa738961bfa341e931bfa93ce0d4b",

@@ -90,9 +90,12 @@ def restrictedSecurityControls : Nat := 8
 def authorizedAccessOnly : Nat := 9
 /-- Surveillance personnel receive immediate post-trade execution reports ((c)(2)(iv)). -/
 def postTradeReports : Nat := 10
-/-- The (c) controls and procedures are under the direct and exclusive control of the firm
-((d)). -/
-def directExclusiveControl : Nat := 11
+/-- The (c)(1) financial controls and procedures are under the direct and exclusive control of
+the firm ((d)). -/
+def directExclusiveControlFinancial : Nat := 11
+/-- The (c)(2) regulatory controls and procedures are under the direct and exclusive control of
+the firm ((d)); (d)(1) permits allocating control of these to a customer broker-dealer. -/
+def directExclusiveControlRegulatory : Nat := 17
 /-- The firm allocated control over specific (c)(2) controls to a customer that is a registered
 broker or dealer, by written contract and after a thorough due diligence review ((d)(1)). -/
 def allocatedByContract : Nat := 12
@@ -116,7 +119,8 @@ def facts : List FactDecl := [
   ⟨"controls.post_trade_reports", .bool⟩, ⟨"controls.direct_exclusive_control", .bool⟩,
   ⟨"allocation.written_contract", .bool⟩, ⟨"allocation.reasonable_basis", .bool⟩,
   ⟨"firm.review_system", .bool⟩, ⟨"firm.ceo_certification", .bool⟩,
-  ⟨"firm.commission_exemption", .bool⟩]
+  ⟨"firm.commission_exemption", .bool⟩,
+  ⟨"controls.direct_exclusive_control_regulatory", .bool⟩]
 
 def holds (f : Nat) : Cond := .bool f true
 def notHolds (f : Nat) : Cond := .not (.bool f true)
@@ -224,13 +228,23 @@ def postTradeReportsRule : Rule where
   violated := notHolds postTradeReports
   exceptions := [routingCarveOut, commissionOrder]
 
-def directControlRule : Rule where
-  id := "us.15c3-5.d.direct_control"
-  title := "The (c) controls are under the direct and exclusive control of the broker or dealer"
+def directControlFinancialRule : Rule where
+  id := "us.15c3-5.d.direct_control_financial"
+  title := "The (c)(1) financial controls are under the direct and exclusive control of the broker or dealer"
   cites := [CFR17_240_15c3_5.s240_15c3_5_d.id, CFR17_240_15c3_5.s240_15c3_5_d_2.id]
   status := .draft
   applies := holds bdMarketAccess
-  violated := notHolds directExclusiveControl
+  violated := notHolds directExclusiveControlFinancial
+  -- (d)(1) only lets a firm allocate control of (c)(2) controls: no `allocation` exception here.
+  exceptions := [routingCarveOut, commissionOrder]
+
+def directControlRegulatoryRule : Rule where
+  id := "us.15c3-5.d.direct_control_regulatory"
+  title := "The (c)(2) regulatory controls are under the direct and exclusive control of the broker or dealer"
+  cites := [CFR17_240_15c3_5.s240_15c3_5_d.id, CFR17_240_15c3_5.s240_15c3_5_d_2.id]
+  status := .draft
+  applies := holds bdMarketAccess
+  violated := notHolds directExclusiveControlRegulatory
   exceptions := [allocation, routingCarveOut, commissionOrder]
 
 def reviewSystemRule : Rule where
@@ -254,7 +268,8 @@ def ceoCertificationRule : Rule where
 def rules : List Rule := [
   riskControlSystemRule, financialExposureRule, creditCapitalRule, erroneousOrderRule,
   regulatoryComplianceRule, preOrderRule, restrictedSecurityRule, authorizedAccessRule,
-  postTradeReportsRule, directControlRule, reviewSystemRule, ceoCertificationRule]
+  postTradeReportsRule, directControlFinancialRule, directControlRegulatoryRule,
+  reviewSystemRule, ceoCertificationRule]
 
 def pack : Pack where
   id := "us-15c3-5"
@@ -309,12 +324,12 @@ def pack : Pack where
   provision := CFR17_240_15c3_5.s240_15c3_5_d_1
   sha256 := "d3cde38403f15e3b90e3a97cb93fc4e2bef96f149e7690cef3323587c9edc8d0"
   quote := "a broker or dealer that is subject to paragraph (b) of this section may reasonably allocate, by written contract, after a thorough due diligence review, control over specific regulatory risk management controls and supervisory procedures described in paragraph (c)(2) of this section to a customer that is a registered broker or dealer"
-  interpretation := "Allocation of control over (c)(2) controls to a customer broker-dealer, by written contract after due diligence with a reasonable basis that the customer has better access (inputs `allocatedByContract`, `allocationReasonableBasis`), is an exception to the direct and exclusive control requirement of (d)."
+  interpretation := "Allocation of control over (c)(2) controls to a customer broker-dealer, by written contract after due diligence with a reasonable basis that the customer has better access (inputs `allocatedByContract`, `allocationReasonableBasis`), is an exception to the direct and exclusive control requirement of (d) for the (c)(2) controls only. It does not extend to the (c)(1) controls, which (d)(1) does not name."
   alternatives := [
     { reading := "Make the allocation a separate rule rather than an exception to (d)."
       rejectedBecause := "(d) states the control requirement for every broker-dealer subject to (b); (d)(1) permits a departure from it for specific (c)(2) controls." }]
-  effect := "Exception `allocation` on `directControlRule`."
-  affects := [``allocatedByContract, ``allocationReasonableBasis, ``allocation, ``directControlRule]
+  effect := "Exception `allocation` on `directControlRegulatoryRule` only; `directControlFinancialRule` has no allocation exception."
+  affects := [``allocatedByContract, ``allocationReasonableBasis, ``allocation, ``directControlRegulatoryRule, ``directControlFinancialRule]
 
 @[observation] def obsAllocationNotRelief : Observation where
   id := "us.15c3-5.d.2.allocation-does-not-relieve"
@@ -322,9 +337,9 @@ def pack : Pack where
   provision := CFR17_240_15c3_5.s240_15c3_5_d_2
   sha256 := "29f44da919afa6255456b091601a600f331fa738961bfa341e931bfa93ce0d4b"
   quote := "Any allocation of control pursuant to paragraph (d)(1) of this section shall not relieve a broker or dealer that is subject to paragraph (b) of this section from any obligation under this section"
-  interpretation := "(d)(2) keeps every other obligation of the firm in place: the allocation is only an exception to `directControlRule`, not to the (c)(2) control rules themselves."
-  effect := "`allocation` appears only on `directControlRule`, not on the (c)(2) rules."
-  affects := [``allocation, ``directControlRule, ``regulatoryComplianceRule]
+  interpretation := "(d)(2) keeps every other obligation of the firm in place: the allocation is only an exception to the direct control requirement for the (c)(2) controls, not to the (c)(2) control rules themselves, and not to the direct control requirement for the (c)(1) controls."
+  effect := "`allocation` appears only on `directControlRegulatoryRule`, not on `directControlFinancialRule` or the (c)(2) control rules."
+  affects := [``allocation, ``directControlRegulatoryRule, ``directControlFinancialRule, ``regulatoryComplianceRule]
 
 @[observation] def obsErroneousOrders : Observation where
   id := "us.15c3-5.c.1.ii.erroneous-orders"
@@ -440,7 +455,7 @@ theorem observations_ok :
 def envAll : Env :=
   Env.ofLists [(0, true), (1, false), (2, true), (3, true), (4, true), (5, true), (6, true),
     (7, true), (8, true), (9, true), (10, true), (11, true), (12, false), (13, false), (14, true),
-    (15, true), (16, false)] [] []
+    (15, true), (16, false), (17, true)] [] []
 
 /-- A firm with no market access is outside the section whatever its controls. -/
 def envNoAccess : Env :=
@@ -455,18 +470,35 @@ excepts (c)(1)(ii) from the routing carve-out. -/
 theorem routing_does_not_excuse_erroneous_orders :
     pack.verdict (Env.ofLists [(0, true), (1, true), (2, true), (3, true), (4, true), (5, false),
       (6, true), (7, true), (8, true), (9, true), (10, true), (11, true), (12, false),
-      (13, false), (14, true), (15, true), (16, false)] [] []) = .violation := by decide
+      (13, false), (14, true), (15, true), (16, false), (17, true)] [] []) = .violation := by decide
 
 /-- A qualifying router without the (b) risk control system is still compliant: the routing
 carve-out covers (b). -/
 theorem routing_excuses_risk_control_system :
     pack.verdict (Env.ofLists [(0, true), (1, true), (2, false), (3, true), (4, true), (5, true),
       (6, true), (7, true), (8, true), (9, true), (10, true), (11, true), (12, false),
-      (13, false), (14, true), (15, true), (16, false)] [] []) = .compliant := by decide
+      (13, false), (14, true), (15, true), (16, false), (17, true)] [] []) = .compliant := by decide
 
 /-- The Commission's order exempts the firm from every rule. -/
 theorem commission_order_exempts :
     pack.verdict (Env.ofLists [(0, true), (16, true)] [] []) = .compliant := by decide
+
+/-- (d)(1) lets a firm allocate control of the (c)(2) controls to a customer broker-dealer; it
+does not reach the (c)(1) controls. An allocation that leaves a (c)(1) control outside the
+firm's direct and exclusive control is still a violation. -/
+theorem allocation_does_not_excuse_c1 :
+    pack.verdict (Env.ofLists [(0, true), (1, false), (2, true), (3, true), (4, true), (5, true),
+      (6, true), (7, true), (8, true), (9, true), (10, true), (11, false), (12, true),
+      (13, true), (14, true), (15, true), (16, false), (17, true)] [] []) = .violation := by
+  decide
+
+/-- The same allocation is an exception for the (c)(2) controls, so with the (c)(1) controls in
+the firm's direct and exclusive control it is compliant. -/
+theorem allocation_excuses_c2 :
+    pack.verdict (Env.ofLists [(0, true), (1, false), (2, true), (3, true), (4, true), (5, true),
+      (6, true), (7, true), (8, true), (9, true), (10, true), (11, true), (12, true),
+      (13, true), (14, true), (15, true), (16, false), (17, false)] [] []) = .compliant := by
+  decide
 
 theorem nothing_known_escalates : pack.verdict Env.empty = .escalate := by decide
 
