@@ -224,4 +224,28 @@ instruments:
     formalisation_value: high
     verified: opened
     notes: "Beneficial ownership identification for legal entity customers; CIP for banks at 1020.220."
+  - id: us-cftc-part40
+    title: "CFTC Part 40 - Provisions common to registered entities (17 CFR Part 40)"
+    domain: [securities]
+    issuer: CFTC
+    type: regulation
+    binding: true
+    url: "https://www.ecfr.gov/current/title-17/chapter-I/part-40"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: high
+    verified: opened
+    notes: "40.2 (listing products by certification) and 40.11 (review of event contracts based on certain excluded commodities). 40.11 has a final amendment adopted on 2026-12-04, effective 60 days after Federal Register publication: re-check after the effective date. Not yet in the corpus (#115). Verified against the eCFR structure API (title 17, current) on 2026-12-28; the eCFR web page itself answered with a bot challenge."
+  - id: us-cftc-part38
+    title: "CFTC Part 38 - Designated Contract Markets (17 CFR Part 38)"
+    domain: [securities]
+    issuer: CFTC
+    type: regulation
+    binding: true
+    url: "https://www.ecfr.gov/current/title-17/chapter-I/part-38"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: high
+    verified: opened
+    notes: "Subpart C (Core Principle 2, compliance with rules: 38.152 abusive trading practices, 38.156 automated trade surveillance), Subpart D (Core Principle 3, contracts not readily subject to manipulation), Subpart E (Core Principle 4, prevention of market disruption), and Appendix C (demonstration that a contract is not readily susceptible to manipulation). Not yet in the corpus (#115). Verified against the eCFR structure API (title 17, current) on 2026-12-28."
 priority: 1

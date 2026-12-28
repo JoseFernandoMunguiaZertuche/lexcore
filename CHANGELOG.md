@@ -7,6 +7,8 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Register two CFTC instruments, Part 40 (40.2, 40.11) and Part 38 (designated contract markets),
+  and update the United States coverage row (#114).
 - Formalise MiCA Title VI (Arts 89, 91 and 92: insider dealing, market manipulation, prevention and
   detection) in `Lexcore/EU/MiCA/TitleVI.lean` and SEC Rule 15c3-5 (market access risk controls) in
   `Lexcore/US/CFR17/Rule15c3_5.lean`, with observations (#108).
